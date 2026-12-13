@@ -20,8 +20,7 @@ use serde_json::json;
 use std::io::{self, IsTerminal, Read};
 use std::time::Duration;
 
-const DEFAULT_UPDATE_CHECK_URL: &str =
-    "https://averagechris.srht.site/granola-cli/downloads/manifest.json";
+const DEFAULT_UPDATE_CHECK_URL: &str = "https://averagechris.github.io/granola-cli/manifest.json";
 const UPDATE_CHECK_URL_ENV: &str = "GRANOLA_CLI_UPDATE_CHECK_URL";
 const DISABLE_UPDATE_CHECK_ENV: &str = "GRANOLA_CLI_DISABLE_UPDATE_CHECK";
 
@@ -264,7 +263,7 @@ pub async fn doctor(
     if version_check.update_available == Some(true) {
         if let Some(latest_version) = &version_check.latest_version {
             next_steps.push(format!(
-                "Install granola-cli v{latest_version} from SourceHut downloads or update your Nix profile"
+                "Install granola-cli v{latest_version} from https://averagechris.github.io/granola-cli/ or update your Nix profile"
             ));
         }
     }

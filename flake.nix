@@ -4,7 +4,7 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     flake-utils.url = "github:numtide/flake-utils";
-    fleet.url = "github:averagechris/fleet/fd9495913d763251b3c35f195a48473ce184f484";
+    fleet.url = "github:averagechris/fleet/57f61be30619a89c932f7b0aeb80214b91c690d0";
   };
 
   outputs = {
@@ -23,7 +23,6 @@
         cliProgram = cliConfig.cli.program_name;
         fleetApps = fleet.lib.fleet.presets.rust {
           inherit pkgs self;
-          srhtPackage = fleet.packages.${system}.srht;
           pname = "granola-cli";
           binaries = ["granola"];
           releaseBackend = "github";
@@ -113,47 +112,20 @@
             exec bash ./scripts/package-macos.sh "$@"
           '';
         };
-        buildPages = mkRepoScript {
-          name = "build-pages";
-          runtimeInputs = with pkgs; [
-            coreutils
-            git
-            gnutar
-            gzip
-            python3
-          ];
-          text = ''
-            exec bash ./scripts/build-pages.sh "$@"
-          '';
-        };
-        publishPages = mkRepoScript {
-          name = "publish-pages";
-          runtimeInputs = with pkgs; [hut];
-          text = ''
-            exec bash ./scripts/publish-pages.sh "$@"
-          '';
-        };
         repoScripts = pkgs.symlinkJoin {
           name = "granola-cli-scripts";
-          paths =
-            [
-              buildPages
-              ciAudit
-              ciDeny
-              ciMachete
-              ciVet
-              packageMacos
-              publishPages
-            ]
-            ++ [
-              fleetApps.apps."ci-clippy".program
-              fleetApps.apps."ci-fmt".program
-              fleetApps.apps."ci-test".program
-              fleetApps.apps."prepare-release".program
-              fleetApps.apps.release.program
-              fleetApps.apps."release-tag".program
-              fleetApps.apps."static-checks".program
-            ];
+          paths = [
+            ciAudit
+            ciDeny
+            ciMachete
+            ciVet
+            packageMacos
+            (pkgs.linkFarm "granola-fleet-scripts" (lib.mapAttrsToList (name: app: {
+                name = "bin/${name}";
+                path = app.program;
+              })
+              fleetApps.apps))
+          ];
         };
         fmtCheck =
           pkgs.runCommand "granola-cli-fmt-check" {
@@ -215,8 +187,6 @@
           ci-machete = ciMachete;
           ci-vet = ciVet;
           package-macos = packageMacos;
-          build-pages = buildPages;
-          publish-pages = publishPages;
           scripts = repoScripts;
           release-artifact = fleetApps.releaseArtifact system;
         };
@@ -237,8 +207,6 @@
             release-contract = flake-utils.lib.mkApp {drv = releaseContract;};
             ci-vet = flake-utils.lib.mkApp {drv = ciVet;};
             package-macos = flake-utils.lib.mkApp {drv = packageMacos;};
-            build-pages = flake-utils.lib.mkApp {drv = buildPages;};
-            publish-pages = flake-utils.lib.mkApp {drv = publishPages;};
           }
           // fleetApps.apps;
 
@@ -261,7 +229,6 @@
             cmake
             clippy
             direnv
-            hut
             jujutsu
             nixd
             pkg-config
