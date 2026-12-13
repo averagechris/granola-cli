@@ -2,8 +2,8 @@ use crate::api::{resolve_api_key, GranolaClient, ListNotesParams};
 use crate::cache::{self, CacheMode};
 use crate::error::CliError;
 use crate::output::{print_json, print_rows, OutputOptions};
+use crate::timestamps::{midnight, relative_time_after, today_utc};
 use crate::types::{Note, NoteSummary};
-use chrono::{Duration, SecondsFormat, Utc};
 use clap::Args;
 use serde_json::json;
 
@@ -23,7 +23,7 @@ pub async fn recent(
         api_key_override,
         write_through_cache,
         output,
-        Some(relative_time_after(Duration::days(7))),
+        Some(relative_time_after("7d")?),
         None,
     )
     .await
@@ -38,7 +38,7 @@ pub async fn today(
         api_key_override,
         write_through_cache,
         output,
-        Some(start_of_today()),
+        Some(midnight(today_utc())),
         None,
     )
     .await
@@ -49,12 +49,14 @@ pub async fn yesterday(
     write_through_cache: bool,
     output: &OutputOptions,
 ) -> Result<(), CliError> {
+    let today = today_utc();
+    let yesterday = today.yesterday().expect("yesterday is in range");
     list_shortcut(
         api_key_override,
         write_through_cache,
         output,
-        Some(start_of_yesterday()),
-        Some(start_of_today()),
+        Some(midnight(yesterday)),
+        Some(midnight(today)),
     )
     .await
 }
@@ -208,25 +210,4 @@ fn print_note_table(notes: &[NoteSummary], output: &OutputOptions) -> Result<(),
             .collect(),
         output,
     )
-}
-
-fn relative_time_after(duration: Duration) -> String {
-    (Utc::now() - duration).to_rfc3339_opts(SecondsFormat::Secs, true)
-}
-
-fn start_of_today() -> String {
-    Utc::now()
-        .date_naive()
-        .and_hms_opt(0, 0, 0)
-        .expect("midnight is valid")
-        .and_utc()
-        .to_rfc3339_opts(SecondsFormat::Secs, true)
-}
-
-fn start_of_yesterday() -> String {
-    (Utc::now().date_naive() - Duration::days(1))
-        .and_hms_opt(0, 0, 0)
-        .expect("midnight is valid")
-        .and_utc()
-        .to_rfc3339_opts(SecondsFormat::Secs, true)
 }

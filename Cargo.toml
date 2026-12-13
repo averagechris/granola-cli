@@ -16,11 +16,11 @@ name = "granola"
 path = "src/main.rs"
 
 [dependencies]
-chrono = { version = "0.4", features = ["serde"] }
 clap = { version = "4", features = ["derive", "env"] }
 clap_complete = "4"
 dirs = "6"
 dialoguer = "0.12"
+jiff = { version = "1", default-features = false, features = ["std"] }
 reqwest = { version = "0.13", default-features = false, features = ["charset", "http2", "json", "query", "rustls", "system-proxy"] }
 regex = "1"
 rusqlite = { version = "0.44", default-features = false, features = ["bundled"] }

@@ -1,6 +1,6 @@
 use crate::error::CliError;
+use crate::timestamps::now;
 use crate::types::{Note, NoteSummary, TranscriptItem, User};
-use chrono::{SecondsFormat, Utc};
 use rusqlite::{params, Connection, OptionalExtension};
 use serde::{Deserialize, Serialize};
 use serde_json::json;
@@ -833,10 +833,6 @@ fn transcript_items_text(items: &[TranscriptItem]) -> String {
 
 fn quote_fts_query(query: &str) -> String {
     format!("\"{}\"", query.replace('"', "\"\""))
-}
-
-fn now() -> String {
-    Utc::now().to_rfc3339_opts(SecondsFormat::Secs, true)
 }
 
 fn db_error(error: rusqlite::Error) -> CliError {
