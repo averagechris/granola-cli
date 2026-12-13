@@ -3,8 +3,8 @@ use crate::cache;
 use crate::config::{self, SavedView};
 use crate::error::CliError;
 use crate::output::{print_json, print_rows, OutputOptions};
+use crate::timestamps::relative_time_after;
 use crate::types::NoteSummary;
-use chrono::{Duration, SecondsFormat, Utc};
 use clap::{Args, Subcommand, ValueEnum};
 use serde_json::json;
 
@@ -435,31 +435,6 @@ fn order_name(order: SortOrder) -> String {
         SortOrder::Desc => "desc",
     }
     .to_string()
-}
-
-fn relative_time_after(input: &str) -> Result<String, CliError> {
-    let input = input.trim();
-    if input.len() < 2 {
-        return Err(relative_duration_error(input));
-    }
-    let (amount, unit) = input.split_at(input.len() - 1);
-    let amount: i64 = amount.parse().map_err(|_| relative_duration_error(input))?;
-    if amount <= 0 {
-        return Err(relative_duration_error(input));
-    }
-    let duration = match unit {
-        "d" => Duration::days(amount),
-        "h" => Duration::hours(amount),
-        "m" => Duration::minutes(amount),
-        _ => return Err(relative_duration_error(input)),
-    };
-    Ok((Utc::now() - duration).to_rfc3339_opts(SecondsFormat::Secs, true))
-}
-
-fn relative_duration_error(input: &str) -> CliError {
-    CliError::invalid_input(format!(
-        "invalid relative duration '{input}'; use a positive value ending in d, h, or m (for example 7d, 24h, 30m)"
-    ))
 }
 
 #[cfg(test)]

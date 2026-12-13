@@ -7,6 +7,7 @@ mod keyring;
 mod note_ref;
 mod output;
 mod redaction;
+mod timestamps;
 mod types;
 
 use cache::CacheMode;

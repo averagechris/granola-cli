@@ -1,8 +1,8 @@
 use crate::api::{resolve_api_key, validate_page_size, GranolaClient, ListNotesParams};
 use crate::error::CliError;
 use crate::output::{print_json, OutputOptions};
+use crate::timestamps::relative_time_after;
 use crate::types::NoteSummary;
-use chrono::{DateTime, Duration, SecondsFormat, Utc};
 use clap::Args;
 use serde::Serialize;
 use std::collections::BTreeMap;
@@ -216,34 +216,8 @@ fn print_digest(digest: &Digest, output: &OutputOptions) {
 }
 
 fn note_day(value: &str) -> String {
-    DateTime::parse_from_rfc3339(value)
-        .map(|dt| dt.date_naive().to_string())
-        .unwrap_or_else(|_| value.chars().take(10).collect())
-}
-
-fn relative_time_after(input: &str) -> Result<String, CliError> {
-    let input = input.trim();
-    if input.len() < 2 {
-        return Err(relative_duration_error(input));
-    }
-    let (amount, unit) = input.split_at(input.len() - 1);
-    let amount: i64 = amount.parse().map_err(|_| relative_duration_error(input))?;
-    if amount <= 0 {
-        return Err(relative_duration_error(input));
-    }
-    let duration = match unit {
-        "d" => Duration::days(amount),
-        "h" => Duration::hours(amount),
-        "m" => Duration::minutes(amount),
-        _ => return Err(relative_duration_error(input)),
-    };
-    Ok((Utc::now() - duration).to_rfc3339_opts(SecondsFormat::Secs, true))
-}
-
-fn relative_duration_error(input: &str) -> CliError {
-    CliError::invalid_input(format!(
-        "invalid relative duration '{input}'; use a positive value ending in d, h, or m (for example 7d, 24h, 30m)"
-    ))
+    // Keep the date in the supplied offset, including the fallback for malformed values.
+    value.chars().take(10).collect()
 }
 
 #[cfg(test)]

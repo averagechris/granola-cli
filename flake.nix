@@ -36,6 +36,8 @@
           extraStaticChecks = [ciMachete];
         };
         granola = pkgs.rustPlatform.buildRustPackage {
+          # Keep the locked AWS-LC and bundled SQLite in the release build.
+          dontCargoUseSystemLibs = true;
           pname = cliProgram;
           version = package.version;
           src = lib.cleanSource ./.;

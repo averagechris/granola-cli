@@ -6,7 +6,12 @@ version = 2
 db-path = "~/.cargo/advisory-db"
 db-urls = ["https://github.com/rustsec/advisory-db"]
 yanked = "deny"
-ignore = []
+# Linux Secret Service still requires zbus 5. Remove when its store adopts zbus 6.
+ignore = [
+  { id = "RUSTSEC-2026-0370", reason = "zvariant moved into zbus 6; required by the zbus 5 keyring backend" },
+  { id = "RUSTSEC-2026-0371", reason = "zbus_names moved into zbus 6; required by the zbus 5 keyring backend" },
+  { id = "RUSTSEC-2026-0372", reason = "zvariant_derive moved into zbus 6; required by the zbus 5 keyring backend" },
+]
 
 [licenses]
 version = 2

@@ -7,8 +7,8 @@ use crate::error::CliError;
 use crate::note_ref::normalize_note_id;
 use crate::output::{print_json, print_rows, OutputOptions};
 use crate::redaction::{redact_note, redact_note_summary, redact_notes, RedactionKind};
+use crate::timestamps::relative_time_after;
 use crate::types::{Note, NoteSummary};
-use chrono::{Duration, SecondsFormat, Utc};
 use clap::{Args, Subcommand, ValueEnum};
 use serde_json::{json, Value};
 use std::fs;
@@ -977,34 +977,6 @@ fn sort_notes(notes: &mut [NoteSummary], sort: Option<NoteSortField>, order: Sor
     });
 }
 
-fn relative_time_after(input: &str) -> Result<String, CliError> {
-    let input = input.trim();
-    if input.len() < 2 {
-        return Err(relative_duration_error(input));
-    }
-
-    let (amount, unit) = input.split_at(input.len() - 1);
-    let amount: i64 = amount.parse().map_err(|_| relative_duration_error(input))?;
-    if amount <= 0 {
-        return Err(relative_duration_error(input));
-    }
-
-    let duration = match unit {
-        "d" => Duration::days(amount),
-        "h" => Duration::hours(amount),
-        "m" => Duration::minutes(amount),
-        _ => return Err(relative_duration_error(input)),
-    };
-
-    Ok((Utc::now() - duration).to_rfc3339_opts(SecondsFormat::Secs, true))
-}
-
-fn relative_duration_error(input: &str) -> CliError {
-    CliError::invalid_input(format!(
-        "invalid relative duration '{input}'; use a positive value ending in d, h, or m (for example 7d, 24h, 30m)"
-    ))
-}
-
 fn print_note_detail(note: &Note) {
     println!("{}", note.title.as_deref().unwrap_or("Untitled note"));
     println!("id: {}", note.id);
@@ -1069,15 +1041,6 @@ mod tests {
     use crate::types::{ListFoldersResponse, ListNotesResponse, User};
     use std::collections::VecDeque;
     use std::sync::Mutex;
-
-    #[test]
-    fn parses_relative_duration_syntax() {
-        assert!(relative_time_after("7d").is_ok());
-        assert!(relative_time_after("24h").is_ok());
-        assert!(relative_time_after("30m").is_ok());
-        assert!(relative_time_after("0d").is_err());
-        assert!(relative_time_after("7w").is_err());
-    }
 
     #[test]
     fn resolves_get_note_id_from_argument() {

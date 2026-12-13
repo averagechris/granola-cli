@@ -1,0 +1,5 @@
+[advisories]
+# Informational only: the Linux Secret Service store still requires zbus 5.
+# Remove with the matching deny.toml entries when it adopts zbus 6.
+# https://github.com/z-galaxy/zbus/issues/2043
+ignore = ["RUSTSEC-2026-0370", "RUSTSEC-2026-0371", "RUSTSEC-2026-0372"]
