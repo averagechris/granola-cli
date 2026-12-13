@@ -30,9 +30,6 @@ Notes:
   `granola-cli-vX.Y.Z-<arch>-<os>.tar.gz` + `.sha256` containing
   `granola`, `README.md`, `LICENSE`, and `CHANGELOG.md`.
 - `nix run .#package-macos` is a deprecated local packaging alias.
-- `builds/release-linux-x86_64.yml`, `build-pages`, and `publish-pages` are
-  archival SourceHut or local-preview tools. Never use them to publish a new
-  release. Do not dual-publish future tags.
 - `ci-deny`, `ci-audit`, and `ci-vet` stay in repository lint because their
   remote advisory/audit inputs are network-volatile; they are not release gates.
 

@@ -168,14 +168,6 @@ Do not undraft until all four remote assets compare byte-for-byte. After the
 site workflow is green, verify its live release label, download URLs, and both
 displayed checksums against the sidecars.
 
-## Historical SourceHut releases
-
-SourceHut release artifacts and `builds/release-linux-x86_64.yml` are archival
-for tags published before this migration. Do not dual-publish new tags and do
-not submit that manifest for a new release. Historical source and artifacts
-remain at <https://git.sr.ht/~averagechris/granola-cli> and
-<https://averagechris.srht.site/granola-cli/>.
-
 ## Notes
 
 - Versions are plain semver `X.Y.Z`; release tags are `vX.Y.Z`.

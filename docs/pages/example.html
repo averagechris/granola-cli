@@ -10,7 +10,7 @@
   </style>
 </head>
 <body>
-  <div class="masthead"><p class="home-link"><a href="https://averagechris.srht.site/">~averagechris</a> / granola-cli / <a href="index.html">downloads</a> / example</p><button class="theme-toggle" id="theme-toggle" aria-label="toggle color theme">dawn &frasl; moon</button></div>
+  <div class="masthead"><p class="home-link"><a href="https://averagechris.github.io/">~averagechris</a> / granola-cli / <a href="index.html">downloads</a> / example</p><button class="theme-toggle" id="theme-toggle" aria-label="toggle color theme">dawn &frasl; moon</button></div>
   <header class="hero"><p class="eyebrow">granola-cli example</p><h1>A meeting-note workflow</h1><p class="lede">This sanitized transcript shows the command shapes for listing recent meetings, selecting one note, reading its summary and transcript, and exporting Markdown.</p><p><a class="button primary" href="overview.html">Read the overview</a></p></header>
   <section><h2>Terminal transcript</h2><div class="terminal"><pre><code><span class="comment"># List recent meetings with machine-friendly fields.</span>
 <span class="prompt">$</span> granola notes list --since 7d --sort updated-at --order desc --fields notes.id,notes.title,notes.updated_at,count --output json-compact

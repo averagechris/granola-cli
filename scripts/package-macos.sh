@@ -3,7 +3,7 @@ set -euo pipefail
 
 # DEPRECATED: package-macos is a compatibility alias for the standard release
 # artifact flow. It delegates to `nix build .#release-artifact` and copies the
-# tarball + checksum into dist/downloads (where build-pages expects them).
+# tarball + checksum into dist/downloads.
 # Prefer:
 #   nix build .#release-artifact
 # or the full pipeline:

@@ -85,33 +85,13 @@ granola api get /v1/notes --query page_size=5 --output json-compact
 ### Nix
 
 ```bash
-nix run sourcehut:averagechris/granola-cli
-nix profile install sourcehut:averagechris/granola-cli
+nix run github:averagechris/granola-cli
+nix profile install github:averagechris/granola-cli
 ```
 
 ### Binary downloads
 
-Historical downloads for non-Nix users remain on SourceHut Pages:
-
-```text
-https://averagechris.srht.site/granola-cli/
-```
-
-Current macOS arm64 artifact path after publishing:
-
-```text
-https://averagechris.srht.site/granola-cli/downloads/granola-cli-v0.8.1-aarch64-darwin.tar.gz
-```
-
-Manual install example:
-
-```bash
-curl -LO https://averagechris.srht.site/granola-cli/downloads/granola-cli-v0.8.1-aarch64-darwin.tar.gz
-curl -LO https://averagechris.srht.site/granola-cli/downloads/granola-cli-v0.8.1-aarch64-darwin.tar.gz.sha256
-sha256sum -c granola-cli-v0.8.1-aarch64-darwin.tar.gz.sha256
-tar -xzf granola-cli-v0.8.1-aarch64-darwin.tar.gz
-install -m 0755 granola-cli-v0.8.1-aarch64-darwin/granola ~/.local/bin/granola
-```
+Download the archive and matching `.sha256` file from [GitHub Pages](https://averagechris.github.io/granola-cli/).
 
 See [Hosted Downloads](docs/downloads.md).
 
@@ -199,9 +179,7 @@ The local GitHub backend validates the prepared tree, then atomically publishes
 macOS arm64 and Linux x86_64 archives. It does not create a release or update
 Pages. Follow [`docs/release.md`](docs/release.md) to verify six downloaded
 files, manually publish the four archive and checksum assets, and dispatch the
-Pages refresh. Future releases are GitHub-only. The SourceHut build manifest
-and publishing scripts remain for historical releases and local preview, not
-for publishing new releases.
+Pages refresh.
 
 ## Planning docs
 
