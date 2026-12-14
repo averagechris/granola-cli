@@ -9,7 +9,11 @@ use tempfile::TempDir;
 
 pub fn granola(home: &std::path::Path) -> Command {
     let mut command = Command::cargo_bin("granola").unwrap();
-    command.env("HOME", home).env("NO_COLOR", "1");
+    command
+        .env("HOME", home)
+        .env_remove("XDG_CONFIG_HOME")
+        .env_remove("XDG_CACHE_HOME")
+        .env("NO_COLOR", "1");
     command
 }
 
